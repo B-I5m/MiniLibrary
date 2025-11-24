@@ -7,7 +7,7 @@ using MiniLibraryAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.WebHost.UseUrls("http://localhost:5000", "https://localhost:7000");
+builder.WebHost.UseUrls("http://localhost:5000");
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
