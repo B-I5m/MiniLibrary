@@ -131,3 +131,4 @@ C:\Users\Tuf\Desktop\MiniLibraryAPI-master\MiniLibraryAPI\obj\Debug\net9.0\refin
 C:\Users\Tuf\Desktop\MiniLibraryAPI-master\MiniLibraryAPI\obj\Debug\net9.0\MiniLibraryAPI.pdb
 C:\Users\Tuf\Desktop\MiniLibraryAPI-master\MiniLibraryAPI\obj\Debug\net9.0\MiniLibraryAPI.genruntimeconfig.cache
 C:\Users\Tuf\Desktop\MiniLibraryAPI-master\MiniLibraryAPI\obj\Debug\net9.0\ref\MiniLibraryAPI.dll
+C:\Users\Tuf\Desktop\MiniLibraryAPI-master\MiniLibraryAPI\obj\Debug\net9.0\MiniLibraryAPI.sourcelink.json

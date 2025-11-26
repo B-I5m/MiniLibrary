@@ -9,37 +9,40 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.WebHost.UseUrls("http://localhost:5000");
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
     });
 
-builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
 
 var connection = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<ApplicationDbContext>(conf => conf.UseNpgsql(connection));
+
+
 builder.Services.AddScoped<ICategoryService, CategoryService>();
+ builder.Services.AddScoped<IBookRequestService, BookRequestService>(); // если нужно
+ builder.Services.AddScoped<IAuthorService, AuthorService>(); // если нужно
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
-app.UseSwagger();
-app.UseSwaggerUI();
 
 app.MapControllers();
 
-// app.UseHttpsRedirection();
+// Авто-миграции
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    var migrator = db.Database.GetInfrastructure().GetService<IMigrator>()!;
+    await migrator.MigrateAsync();
+}
 
-
-using var scope = app.Services.CreateScope();
-await using var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-await dbContext.Database.GetInfrastructure().GetService<IMigrator>()!.MigrateAsync();
 app.Run();

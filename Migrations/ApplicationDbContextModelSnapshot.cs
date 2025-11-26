@@ -31,7 +31,8 @@ namespace MiniLibraryAPI.Migrations
 
                     b.Property<string>("FirstName")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<string>("LastName")
                         .IsRequired()
@@ -39,7 +40,7 @@ namespace MiniLibraryAPI.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Authors");
+                    b.ToTable("BookAuthors");
                 });
 
             modelBuilder.Entity("MiniLibraryAPI.Entities.Book", b =>
